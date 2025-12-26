@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Global font + smoothing (fallback for non-Tailwind elements) */
+:root {
+  font-family: "Google Sans Flex", "Google Sans", "Helvetica Neue", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+
+  /* Gemini-style color variables */
+  --gem-sys-color-surface: #ffffff;
+  --gem-sys-color-surface-container: #f4f3f2;
+  --gem-sys-color-on-surface: #202124;
+  --gem-sys-color-divider: #e3e3e3;
+  --gem-sys-color-footer: #f8f9fa;
+}
+
+/* Ensure input elements inherit font */
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+}
+
+/* 
+   TABLE STYLING
+    */
+
+.copilot-table-wrapper table {
+  width: 100%;
+  font-size: 0.875rem;
+  border-collapse: collapse;
+}
+
+.copilot-table-wrapper thead {
+  background-color: transparent;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.dark .copilot-table-wrapper thead {
+  border-bottom-color: #374151;
+}
+
+.copilot-table-wrapper th {
+  padding: 0.5rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  border: none !important;
+  background: transparent !important;
+}
+
+.copilot-table-wrapper th.sticky {
+  background: var(--gem-sys-color-surface-container) !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.dark .copilot-table-wrapper th.sticky {
+  background: #1f2937 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark .copilot-table-wrapper th {
+  color: #9ca3af;
+}
+
+.copilot-table-wrapper td {
+  padding: 0.625rem 1rem;
+  color: #1f2937;
+  border: none !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.dark .copilot-table-wrapper td {
+  color: #e5e7eb;
+  border-bottom-color: #374151 !important;
+}
+
+.copilot-table-wrapper tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.copilot-table-wrapper tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.copilot-table-wrapper tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.dark .copilot-table-wrapper tbody tr:hover {
+  background-color: #1f2937;
+}
+
+/* 
+   MESSAGE BUBBLE CONTENT
+    */
+
+.message-bubble-content {
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 400;
+  color: var(--gem-sys-color-on-surface);
+}
+
+.message-bubble-content > :first-child {
+  margin-top: 0;
+}
+
+.message-bubble-content h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.message-bubble-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.message-bubble-content h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.message-bubble-content p {
+  margin: 0 0 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.message-bubble-content ul,
+.message-bubble-content ol {
+  margin: 0.75rem 0;
+}
+
+.message-bubble-content li {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+
+/* 
+   DATA VISUALIZATION HIGHLIGHTS
+    */
+
+.metric-highlight {
+  font-weight: 600;
+  color: #2563eb;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.01em;
+}
+
+.percentage-positive {
+  font-weight: 600;
+  color: #059669;
+}
+
+.percentage-negative {
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.section-subhead {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* 
+   COLLAPSIBLE & TAB CONTENT
+    */
+
+details p,
+[role="tabpanel"] p {
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  margin-bottom: 1rem !important;
+}
+
+details li,
+[role="tabpanel"] li {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+details ul,
+[role="tabpanel"] ul {
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+/* 
+   INPUT STYLING
+    */
+
+.message-input::placeholder,
+.message-input input::placeholder,
+.message-input textarea::placeholder {
+  color: #9aa0a6;
+  font-weight: 400;
+}
+
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Opera */
+}
